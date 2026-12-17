@@ -1,4 +1,5 @@
-// The DeepSeek setup: every role on DeepSeek V4.1 Flash via OpenCode Go (paid).
+// The DeepSeek setup: DeepSeek V4.1 Flash via OpenCode Go (paid).
+// Orchestrators: high. Planner, reviewer, worker: max. Desktop: low.
 // Free alternative with a small daily quota: "opencode/deepseek-v4.1-flash-free".
 // Run `opencode models` to confirm the IDs, then merge "agents" into your config.
 {
@@ -11,13 +12,15 @@
       "model": "opencode-go/deepseek-v4.1-flash#high"
     },
     "planner": {
-      "model": "opencode-go/deepseek-v4.1-flash#high"
+      "model": "opencode-go/deepseek-v4.1-flash#max"
     },
     "reviewer": {
-      "model": "opencode-go/deepseek-v4.1-flash#high"
+      "model": "opencode-go/deepseek-v4.1-flash#max"
     },
     "worker": {
-      "model": "opencode-go/deepseek-v4.1-flash#high"
+      "model": "opencode-go/deepseek-v4.1-flash#max"
     }
+    // The kit ships no desktop agent. If you have your own, add a comma above and:
+    // "desktop": { "model": "opencode-go/deepseek-v4.1-flash#low" }
   }
 }

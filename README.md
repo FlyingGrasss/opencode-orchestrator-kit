@@ -169,7 +169,7 @@ OpenCode watches configuration files and reloads them automatically; use `/reloa
 
 ### Ready-made examples
 
-- [`examples/deepseek.opencode.jsonc`](examples/deepseek.opencode.jsonc): what we used before we had Claude or Codex. Every role runs on DeepSeek V4.1 Flash through OpenCode Go.
+- [`examples/deepseek.opencode.jsonc`](examples/deepseek.opencode.jsonc): what we used before we had Claude or Codex. DeepSeek V4.1 Flash through OpenCode Go: `#high` for the orchestrators, `#max` for planner, reviewer and worker, `#low` for a desktop agent.
 - [`examples/claude-codex.opencode.jsonc`](examples/claude-codex.opencode.jsonc): Claude Sonnet for the orchestrators and workers, Codex for planning and review. Needs a Claude plan (Claude Code installed and signed in) and a ChatGPT plan.
 
 Merge the `agents` entries into your own config the same way as above.
