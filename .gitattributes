@@ -1,0 +1,4 @@
+# Keep text files, especially payload/, in LF on every checkout so that
+# Windows clones hash identically to install-manifest.json.
+* text=auto eol=lf
+payload/** text eol=lf

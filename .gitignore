@@ -1,0 +1,13 @@
+# Installed kit output and local installer state
+.opencode/
+.opencode-backups/
+.opencode-receipts/
+backups/
+receipts/
+
+# Dependencies
+node_modules/
+
+# OS and editor clutter
+.DS_Store
+Thumbs.db

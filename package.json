@@ -1,0 +1,19 @@
+{
+  "name": "opencode-orchestrator-kit",
+  "version": "0.1.0",
+  "description": "Dependency-free Node kit that installs a five-role OpenCode V2 agent team and optional skills.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/FlyingGrasss/opencode-orchestrator-kit.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "verify": "node scripts/verify-package.mjs",
+    "test": "node --test tests/package.test.mjs tests/installer.test.mjs"
+  }
+}

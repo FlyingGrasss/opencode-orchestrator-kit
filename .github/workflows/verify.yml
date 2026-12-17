@@ -1,0 +1,36 @@
+name: verify
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - windows-latest
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Check script syntax
+        run: |
+          node --check scripts/install.mjs
+          node --check scripts/verify-package.mjs
+          node --check tests/package.test.mjs
+          node --check tests/installer.test.mjs
+      - name: Verify package
+        run: node scripts/verify-package.mjs
+      - name: Run tests
+        run: node --test tests/package.test.mjs tests/installer.test.mjs
