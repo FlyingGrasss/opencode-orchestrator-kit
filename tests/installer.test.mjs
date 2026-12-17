@@ -179,7 +179,7 @@ test('installer dry-run reports planned actions and writes nothing', () => {
     const result = runInstaller(['--project', project, '--dry-run']);
     assert.equal(result.status, 0, result.output);
     assert.match(result.stdout, /Mode: install \(dry-run\)/);
-    assert.match(result.stdout, /create\s+agents\/kit-orchestrator\.md/);
+    assert.match(result.stdout, /create\s+agents\/orchestrator\.md/);
     assert.match(result.stdout, /Summary: 25 create, 0 overwrite, 0 unchanged, 0 backup, 0 conflict/);
     assert.match(result.stdout, /Result: dry run complete; no files were changed\./);
     for (const rel of ['.opencode', '.opencode-backups', '.opencode-receipts']) {
@@ -283,14 +283,14 @@ test('installer refuses unmanaged destination collisions without writing', () =>
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'kit-install-'));
   try {
     const project = path.join(tmp, 'project');
-    const existing = path.join(project, '.opencode', 'agents', 'kit-worker.md');
+    const existing = path.join(project, '.opencode', 'agents', 'worker.md');
     fs.mkdirSync(path.dirname(existing), { recursive: true });
     fs.writeFileSync(existing, '# custom agent\n');
     const before = treeSnapshot(project);
 
     const result = runInstaller(['--project', project]);
     assert.equal(result.status, 1, result.output);
-    assert.match(result.stdout, /conflict\s+agents\/kit-worker\.md \(existing unmanaged file; refusing to overwrite\)/);
+    assert.match(result.stdout, /conflict\s+agents\/worker\.md \(existing unmanaged file; refusing to overwrite\)/);
     assert.match(result.stdout, /Summary: 24 create, 0 overwrite, 0 unchanged, 0 backup, 1 conflict/);
     assert.match(result.stdout, /Result: conflicts detected; nothing was written\./);
     assert.deepEqual([...treeSnapshot(project)], [...before]);
@@ -299,7 +299,7 @@ test('installer refuses unmanaged destination collisions without writing', () =>
     assert.equal(fs.existsSync(path.join(project, '.opencode-backups')), false);
     assert.deepEqual(
       walkFiles(path.join(project, '.opencode')).map((file) => file.rel),
-      ['agents/kit-worker.md'],
+      ['agents/worker.md'],
     );
   } finally {
     cleanup(tmp);
@@ -314,50 +314,50 @@ test('reinstall backs up a modified managed file and uninstall restores it', () 
     let result = runInstaller(['--project', project]);
     assert.equal(result.status, 0, result.output);
 
-    const installedWorker = path.join(project, '.opencode', 'agents', 'kit-worker.md');
+    const installedWorker = path.join(project, '.opencode', 'agents', 'worker.md');
     const original = fs.readFileSync(installedWorker);
     const localEdit = `${original.toString('utf8')}\n<!-- local customization -->\n`;
     fs.writeFileSync(installedWorker, localEdit);
 
     result = runInstaller(['--project', project]);
     assert.equal(result.status, 0, result.output);
-    assert.match(result.stdout, /backup\s+agents\/kit-worker\.md ->/);
-    assert.match(result.stdout, /overwrite\s+agents\/kit-worker\.md/);
+    assert.match(result.stdout, /backup\s+agents\/worker\.md ->/);
+    assert.match(result.stdout, /overwrite\s+agents\/worker\.md/);
     assert.match(result.stdout, /Summary: 0 create, 1 overwrite, 24 unchanged, 1 backup, 0 conflict/);
     assert.match(result.stdout, /Result: install complete\./);
     assert.deepEqual(fs.readFileSync(installedWorker), original);
 
-    const backupPath = path.join(project, '.opencode-backups', 'agents', 'kit-worker.md');
+    const backupPath = path.join(project, '.opencode-backups', 'agents', 'worker.md');
     assert.equal(fs.readFileSync(backupPath, 'utf8'), localEdit);
     const receipt = JSON.parse(fs.readFileSync(receiptPath(project), 'utf8'));
-    const entry = receipt.files['agents/kit-worker.md'];
-    assert.equal(entry.sha256, MANIFEST_BY_DEST.get('agents/kit-worker.md').sha256);
-    assert.equal(entry.backup, 'agents/kit-worker.md');
+    const entry = receipt.files['agents/worker.md'];
+    assert.equal(entry.sha256, MANIFEST_BY_DEST.get('agents/worker.md').sha256);
+    assert.equal(entry.backup, 'agents/worker.md');
     assert.equal(entry.backupSha256, sha256(Buffer.from(localEdit, 'utf8')));
     assert.equal(Number.isInteger(entry.backupMode), true);
     assert.deepEqual(entry.backups, [{
-      path: 'agents/kit-worker.md',
+      path: 'agents/worker.md',
       sha256: entry.backupSha256,
       mode: entry.backupMode,
     }]);
-    assert.equal(receipt.files['agents/kit-planner.md'].backup, null);
-    assert.deepEqual(receipt.files['agents/kit-planner.md'].backups, []);
-    assert.equal(receipt.files['agents/kit-planner.md'].backupMode, null);
+    assert.equal(receipt.files['agents/planner.md'].backup, null);
+    assert.deepEqual(receipt.files['agents/planner.md'].backups, []);
+    assert.equal(receipt.files['agents/planner.md'].backupMode, null);
 
     result = runInstaller(['--project', project, '--uninstall']);
     assert.equal(result.status, 0, result.output);
-    assert.match(result.stdout, /restore\s+agents\/kit-worker\.md \(from /);
+    assert.match(result.stdout, /restore\s+agents\/worker\.md \(from /);
     assert.match(result.stdout, /Summary: 1 restore, 24 remove, 0 missing, 0 conflict/);
     assert.match(result.stdout, /Result: uninstall complete\./);
     assert.equal(fs.readFileSync(installedWorker, 'utf8'), localEdit);
     assert.deepEqual(
       walkFiles(path.join(project, '.opencode')).map((file) => file.rel),
-      ['agents/kit-worker.md'],
+      ['agents/worker.md'],
     );
     assert.equal(fs.readFileSync(backupPath, 'utf8'), localEdit, 'uninstall retains backup history');
     assert.deepEqual(
       walkFiles(path.join(project, '.opencode-backups')).map((file) => file.rel),
-      ['agents/kit-worker.md'],
+      ['agents/worker.md'],
     );
     assert.equal(fs.existsSync(path.join(project, '.opencode-backups')), true);
     assert.equal(fs.existsSync(path.join(project, '.opencode-receipts')), false);
@@ -374,24 +374,24 @@ test('two updates preserve the first customization backup and uninstall restores
     let result = runInstaller(['--project', project]);
     assert.equal(result.status, 0, result.output);
 
-    const installedWorker = path.join(project, '.opencode', 'agents', 'kit-worker.md');
+    const installedWorker = path.join(project, '.opencode', 'agents', 'worker.md');
     const installedPayload = fs.readFileSync(installedWorker);
     const firstCustomization = `${installedPayload.toString('utf8')}\n<!-- first customization -->\n`;
     fs.writeFileSync(installedWorker, firstCustomization);
 
     result = runInstaller(['--project', project]);
     assert.equal(result.status, 0, result.output);
-    assert.match(result.stdout, /backup\s+agents\/kit-worker\.md -> /);
+    assert.match(result.stdout, /backup\s+agents\/worker\.md -> /);
     assert.match(result.stdout, /Summary: 0 create, 1 overwrite, 24 unchanged, 1 backup, 0 conflict/);
     assert.deepEqual(fs.readFileSync(installedWorker), installedPayload);
 
-    const backupPath = path.join(project, '.opencode-backups', 'agents', 'kit-worker.md');
+    const backupPath = path.join(project, '.opencode-backups', 'agents', 'worker.md');
     assert.equal(fs.readFileSync(backupPath, 'utf8'), firstCustomization);
     let receipt = JSON.parse(fs.readFileSync(receiptPath(project), 'utf8'));
-    let entry = receipt.files['agents/kit-worker.md'];
-    assert.deepEqual(entry.backups.map((item) => item.path), ['agents/kit-worker.md']);
+    let entry = receipt.files['agents/worker.md'];
+    assert.deepEqual(entry.backups.map((item) => item.path), ['agents/worker.md']);
     assert.equal(entry.backups[0].sha256, sha256(Buffer.from(firstCustomization, 'utf8')));
-    assert.equal(entry.backup, 'agents/kit-worker.md');
+    assert.equal(entry.backup, 'agents/worker.md');
     assert.equal(entry.backupSha256, entry.backups[0].sha256);
     assert.equal(entry.backupMode, entry.backups[0].mode);
 
@@ -399,8 +399,8 @@ test('two updates preserve the first customization backup and uninstall restores
     fs.writeFileSync(installedWorker, secondCustomization);
     result = runInstaller(['--project', project]);
     assert.equal(result.status, 0, result.output);
-    assert.match(result.stdout, /backup\s+agents\/kit-worker\.md -> .*kit-worker\.md\.kit-backup-2/);
-    assert.match(result.stdout, /overwrite\s+agents\/kit-worker\.md/);
+    assert.match(result.stdout, /backup\s+agents\/worker\.md -> .*worker\.md\.kit-backup-2/);
+    assert.match(result.stdout, /overwrite\s+agents\/worker\.md/);
     assert.match(result.stdout, /Summary: 0 create, 1 overwrite, 24 unchanged, 1 backup, 0 conflict/);
     assert.deepEqual(fs.readFileSync(installedWorker), installedPayload);
 
@@ -409,32 +409,32 @@ test('two updates preserve the first customization backup and uninstall restores
       project,
       '.opencode-backups',
       'agents',
-      'kit-worker.md.kit-backup-2',
+      'worker.md.kit-backup-2',
     );
     assert.equal(fs.readFileSync(secondBackupPath, 'utf8'), secondCustomization);
 
     receipt = JSON.parse(fs.readFileSync(receiptPath(project), 'utf8'));
-    entry = receipt.files['agents/kit-worker.md'];
+    entry = receipt.files['agents/worker.md'];
     assert.deepEqual(entry.backups.map((item) => item.path), [
-      'agents/kit-worker.md',
-      'agents/kit-worker.md.kit-backup-2',
+      'agents/worker.md',
+      'agents/worker.md.kit-backup-2',
     ]);
     assert.equal(entry.backups[0].sha256, sha256(Buffer.from(firstCustomization, 'utf8')));
     assert.equal(entry.backups[1].sha256, sha256(Buffer.from(secondCustomization, 'utf8')));
-    assert.equal(entry.backup, 'agents/kit-worker.md.kit-backup-2');
+    assert.equal(entry.backup, 'agents/worker.md.kit-backup-2');
     assert.equal(entry.backupSha256, entry.backups[1].sha256);
     assert.equal(entry.backupMode, entry.backups[1].mode);
     assert.equal(Number.isInteger(entry.backupMode), true);
 
     result = runInstaller(['--project', project, '--uninstall']);
     assert.equal(result.status, 0, result.output);
-    assert.match(result.stdout, /restore\s+agents\/kit-worker\.md \(from .*kit-worker\.md\.kit-backup-2\)/);
+    assert.match(result.stdout, /restore\s+agents\/worker\.md \(from .*worker\.md\.kit-backup-2\)/);
     assert.match(result.stdout, /Summary: 1 restore, 24 remove, 0 missing, 0 conflict/);
     assert.match(result.stdout, /Result: uninstall complete\./);
     assert.equal(fs.readFileSync(installedWorker, 'utf8'), secondCustomization);
     assert.deepEqual(
       walkFiles(path.join(project, '.opencode')).map((file) => file.rel),
-      ['agents/kit-worker.md'],
+      ['agents/worker.md'],
     );
     assert.equal(fs.readFileSync(backupPath, 'utf8'), firstCustomization, 'older backup is retained');
     assert.equal(fs.readFileSync(secondBackupPath, 'utf8'), secondCustomization, 'latest backup is retained');
@@ -453,19 +453,19 @@ test('legacy receipt without backup history restores with restrictive fallback m
     let result = runInstaller(['--project', project]);
     assert.equal(result.status, 0, result.output);
 
-    const installedWorker = path.join(project, '.opencode', 'agents', 'kit-worker.md');
+    const installedWorker = path.join(project, '.opencode', 'agents', 'worker.md');
     const installedPayload = fs.readFileSync(installedWorker);
     const customization = `${installedPayload.toString('utf8')}\n<!-- legacy receipt customization -->\n`;
     fs.writeFileSync(installedWorker, customization);
     result = runInstaller(['--project', project]);
     assert.equal(result.status, 0, result.output);
-    const backupPath = path.join(project, '.opencode-backups', 'agents', 'kit-worker.md');
+    const backupPath = path.join(project, '.opencode-backups', 'agents', 'worker.md');
     assert.equal(fs.readFileSync(backupPath, 'utf8'), customization);
 
     const receiptFile = receiptPath(project);
     const receipt = JSON.parse(fs.readFileSync(receiptFile, 'utf8'));
-    const current = receipt.files['agents/kit-worker.md'];
-    receipt.files['agents/kit-worker.md'] = {
+    const current = receipt.files['agents/worker.md'];
+    receipt.files['agents/worker.md'] = {
       source: current.source,
       sha256: current.sha256,
       backup: current.backup,
@@ -475,7 +475,7 @@ test('legacy receipt without backup history restores with restrictive fallback m
 
     result = runInstaller(['--project', project, '--uninstall']);
     assert.equal(result.status, 0, result.output);
-    assert.match(result.stdout, /restore\s+agents\/kit-worker\.md \(from /);
+    assert.match(result.stdout, /restore\s+agents\/worker\.md \(from /);
     assert.match(result.stdout, /Summary: 1 restore, 24 remove, 0 missing, 0 conflict/);
     assert.equal(fs.readFileSync(installedWorker, 'utf8'), customization);
     if (process.platform !== 'win32') {
@@ -498,7 +498,7 @@ test('uninstall refuses to remove a locally modified managed file', () => {
     let result = runInstaller(['--project', project]);
     assert.equal(result.status, 0, result.output);
 
-    const skillPath = path.join(project, '.opencode', 'skills', 'kit-ui-feature', 'SKILL.md');
+    const skillPath = path.join(project, '.opencode', 'skills', 'ui-feature', 'SKILL.md');
     fs.appendFileSync(skillPath, '\nlocal edit\n');
     const before = treeSnapshot(project);
 
@@ -506,7 +506,7 @@ test('uninstall refuses to remove a locally modified managed file', () => {
     assert.equal(result.status, 1, result.output);
     assert.match(
       result.stdout,
-      /conflict\s+skills\/kit-ui-feature\/SKILL\.md \(locally modified since install; refusing to remove or restore over it\)/,
+      /conflict\s+skills\/ui-feature\/SKILL\.md \(locally modified since install; refusing to remove or restore over it\)/,
     );
     assert.match(result.stdout, /Summary: 0 restore, 24 remove, 0 missing, 1 conflict/);
     assert.match(result.stdout, /Result: conflicts detected; nothing was changed\./);
@@ -649,7 +649,7 @@ test('installer rolls back a backup when replacing a read-only managed file fail
     let result = runInstaller(['--project', project]);
     assert.equal(result.status, 0, result.output);
 
-    const installedWorker = path.join(project, '.opencode', 'agents', 'kit-worker.md');
+    const installedWorker = path.join(project, '.opencode', 'agents', 'worker.md');
     const original = fs.readFileSync(installedWorker);
     const localEdit = `${original.toString('utf8')}\n<!-- local edit before rollback -->\n`;
     fs.writeFileSync(installedWorker, localEdit);
@@ -677,7 +677,7 @@ test('installer rolls back completed writes when a later write fails', (t) => {
   try {
     const project = path.join(tmp, 'project');
     fs.mkdirSync(project);
-    const readOnlyDir = path.join(project, '.opencode', 'skills', 'kit-acceptance-check');
+    const readOnlyDir = path.join(project, '.opencode', 'skills', 'acceptance-check');
     fs.mkdirSync(readOnlyDir, { recursive: true });
     fs.chmodSync(readOnlyDir, 0o555);
 
@@ -719,8 +719,8 @@ test('installer refuses a destination that appeared after planning and rolls bac
     // Ops run in sorted manifest-destination order. The trigger fires on an
     // early exclusive create and injects a later destination, so the later op
     // must fail revalidation and roll back every write before it.
-    const triggerDest = 'agents/kit-worker.md';
-    const targetDest = 'skills/kit-ui-feature/references/ui-patterns.md';
+    const triggerDest = 'agents/worker.md';
+    const targetDest = 'skills/ui-feature/references/ui-patterns.md';
     const triggerIndex = EXPECTED_DESTINATIONS.indexOf(triggerDest);
     const targetIndex = EXPECTED_DESTINATIONS.indexOf(targetDest);
     assert.ok(triggerIndex !== -1 && targetIndex !== -1);
@@ -742,7 +742,7 @@ test('installer refuses a destination that appeared after planning and rolls bac
     assert.equal(result.status, 1, result.output);
     assert.match(
       result.output,
-      /refusing to overwrite skills\/kit-ui-feature\/references\/ui-patterns\.md: a path appeared after planning/,
+      /refusing to overwrite skills\/ui-feature\/references\/ui-patterns\.md: a path appeared after planning/,
     );
     assert.match(result.output, /rollback completed/);
     assert.doesNotMatch(result.output, /installer lock/);
@@ -768,7 +768,7 @@ test('installer preserves a destination created exclusively during the write', (
     // The preload creates the exact path the installer is about to open with
     // 'wx'. The exclusive create must fail without clobbering the new file,
     // and the failure must roll back the directories it created.
-    const triggerDest = 'agents/kit-big-orchestrator.md';
+    const triggerDest = 'agents/big-orchestrator.md';
     assert.equal(EXPECTED_DESTINATIONS[0], triggerDest, 'trigger must be the first planned write');
     const triggerPath = path.join(project, '.opencode', ...triggerDest.split('/'));
     const preload = writeRacePreload(tmp);
@@ -783,7 +783,7 @@ test('installer preserves a destination created exclusively during the write', (
     });
 
     assert.equal(result.status, 1, result.output);
-    assert.match(result.output, /write failed: refusing to overwrite existing path: .*kit-big-orchestrator\.md/);
+    assert.match(result.output, /write failed: refusing to overwrite existing path: .*big-orchestrator\.md/);
     assert.match(result.output, /rollback completed/);
     assert.doesNotMatch(result.output, /installer lock/);
     assert.equal(fs.readFileSync(triggerPath, 'utf8'), 'unplanned first destination\n');

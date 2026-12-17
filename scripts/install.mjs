@@ -51,8 +51,8 @@ function isPlainObject(value) {
 
 const SEGMENT_RE = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
 const RESERVED_RE = /^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\..*)?$/i;
-const AGENT_FILE_RE = /^kit-[a-z0-9]+(?:-[a-z0-9]+)*\.md$/;
-const SKILL_DIR_RE = /^kit-[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const AGENT_FILE_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*\.md$/;
+const SKILL_DIR_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 function validateRelPath(value, label) {
   if (typeof value !== 'string' || value.length === 0 || value.length > 200) {

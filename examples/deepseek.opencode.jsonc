@@ -1,0 +1,23 @@
+// The DeepSeek setup: every role on DeepSeek V4.1 Flash via OpenCode Go (paid).
+// Free alternative with a small daily quota: "opencode/deepseek-v4.1-flash-free".
+// Run `opencode models` to confirm the IDs, then merge "agents" into your config.
+{
+  "$schema": "https://opencode.ai/config.json",
+  "agents": {
+    "orchestrator": {
+      "model": "opencode-go/deepseek-v4.1-flash#high"
+    },
+    "big-orchestrator": {
+      "model": "opencode-go/deepseek-v4.1-flash#high"
+    },
+    "planner": {
+      "model": "opencode-go/deepseek-v4.1-flash#high"
+    },
+    "reviewer": {
+      "model": "opencode-go/deepseek-v4.1-flash#high"
+    },
+    "worker": {
+      "model": "opencode-go/deepseek-v4.1-flash#high"
+    }
+  }
+}

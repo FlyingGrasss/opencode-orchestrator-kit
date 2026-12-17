@@ -87,15 +87,15 @@ test('verify-package fails on missing and extra payload files', () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'kit-verify-'));
   try {
     const root = copyKit(tmp);
-    fs.rmSync(path.join(root, 'payload', 'agents', 'kit-worker.md'));
-    fs.rmSync(path.join(root, 'payload', 'skills', 'kit-analytics-design', 'SKILL.md'));
-    fs.writeFileSync(path.join(root, 'payload', 'skills', 'kit-ui-feature', 'references', 'extra.md'), '# Extra\n');
+    fs.rmSync(path.join(root, 'payload', 'agents', 'worker.md'));
+    fs.rmSync(path.join(root, 'payload', 'skills', 'analytics-design', 'SKILL.md'));
+    fs.writeFileSync(path.join(root, 'payload', 'skills', 'ui-feature', 'references', 'extra.md'), '# Extra\n');
     const result = runVerify(root);
     assert.notEqual(result.status, 0);
-    assert.match(result.output, /manifest lists file missing from payload: payload\/agents\/kit-worker\.md/);
-    assert.match(result.output, /manifest lists file missing from payload: payload\/skills\/kit-analytics-design\/SKILL\.md/);
-    assert.match(result.output, /required skill payload is missing: payload\/skills\/kit-analytics-design\/SKILL\.md/);
-    assert.match(result.output, /payload contains file not listed in install manifest: payload\/skills\/kit-ui-feature\/references\/extra\.md/);
+    assert.match(result.output, /manifest lists file missing from payload: payload\/agents\/worker\.md/);
+    assert.match(result.output, /manifest lists file missing from payload: payload\/skills\/analytics-design\/SKILL\.md/);
+    assert.match(result.output, /required skill payload is missing: payload\/skills\/analytics-design\/SKILL\.md/);
+    assert.match(result.output, /payload contains file not listed in install manifest: payload\/skills\/ui-feature\/references\/extra\.md/);
   } finally {
     cleanup(tmp);
   }
@@ -106,13 +106,13 @@ test('verify-package fails on manifest hash mismatch', () => {
   try {
     const root = copyKit(tmp);
     const manifest = loadManifest(root);
-    const entry = manifest.files.find((item) => item.destination === 'agents/kit-worker.md');
+    const entry = manifest.files.find((item) => item.destination === 'agents/worker.md');
     assert.ok(entry);
     entry.sha256 = `${entry.sha256[0] === '0' ? '1' : '0'}${entry.sha256.slice(1)}`;
     saveManifest(root, manifest);
     const result = runVerify(root);
     assert.notEqual(result.status, 0);
-    assert.match(result.output, /hash mismatch for payload\/agents\/kit-worker\.md: manifest/);
+    assert.match(result.output, /hash mismatch for payload\/agents\/worker\.md: manifest/);
     assert.doesNotMatch(result.output, /size mismatch/);
   } finally {
     cleanup(tmp);
@@ -124,13 +124,13 @@ test('verify-package fails on manifest size mismatch', () => {
   try {
     const root = copyKit(tmp);
     const manifest = loadManifest(root);
-    const entry = manifest.files.find((item) => item.destination === 'agents/kit-worker.md');
+    const entry = manifest.files.find((item) => item.destination === 'agents/worker.md');
     assert.ok(entry);
     entry.bytes += 1;
     saveManifest(root, manifest);
     const result = runVerify(root);
     assert.notEqual(result.status, 0);
-    assert.match(result.output, /size mismatch for payload\/agents\/kit-worker\.md: manifest/);
+    assert.match(result.output, /size mismatch for payload\/agents\/worker\.md: manifest/);
     assert.doesNotMatch(result.output, /hash mismatch/);
   } finally {
     cleanup(tmp);
@@ -142,18 +142,18 @@ test('verify-package rejects unsafe manifest paths and provider destinations', (
   try {
     const root = copyKit(tmp);
     const manifest = loadManifest(root);
-    const escapeEntry = manifest.files.find((item) => item.destination === 'agents/kit-big-orchestrator.md');
+    const escapeEntry = manifest.files.find((item) => item.destination === 'agents/big-orchestrator.md');
     assert.ok(escapeEntry);
-    escapeEntry.destination = '../kit-big-orchestrator.md';
-    escapeEntry.source = 'payload/../kit-big-orchestrator.md';
-    const providerEntry = manifest.files.find((item) => item.destination === 'agents/kit-orchestrator.md');
+    escapeEntry.destination = '../big-orchestrator.md';
+    escapeEntry.source = 'payload/../big-orchestrator.md';
+    const providerEntry = manifest.files.find((item) => item.destination === 'agents/orchestrator.md');
     assert.ok(providerEntry);
     providerEntry.destination = 'opencode.json';
     providerEntry.source = 'payload/opencode.json';
     saveManifest(root, manifest);
     const result = runVerify(root);
     assert.notEqual(result.status, 0);
-    assert.match(result.output, /unsafe or disallowed manifest destination "\.\.\/kit-big-orchestrator\.md"/);
+    assert.match(result.output, /unsafe or disallowed manifest destination "\.\.\/big-orchestrator\.md"/);
     assert.match(result.output, /contains unsafe path segment "\.\."/);
     assert.match(result.output, /unsafe or disallowed manifest destination "opencode\.json"/);
     assert.match(result.output, /outside the allowed kit locations \(agents\/ or skills\/\); provider and config files are out of scope/);
@@ -166,27 +166,27 @@ test('verify-package catches bad frontmatter, model pinning, and unresolved kit 
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'kit-verify-'));
   try {
     const root = copyKit(tmp);
-    const agentPath = path.join(root, 'payload', 'agents', 'kit-planner.md');
+    const agentPath = path.join(root, 'payload', 'agents', 'planner.md');
     const agentText = fs.readFileSync(agentPath, 'utf8');
     fs.writeFileSync(
       agentPath,
-      agentText.replace('name: kit-planner', 'name: kit-not-planner\nmodel: openai/gpt-5'),
+      agentText.replace('name: planner', 'name: not-planner\nmodel: openai/gpt-5'),
     );
-    const uiSkillPath = path.join(root, 'payload', 'skills', 'kit-ui-feature', 'SKILL.md');
+    const uiSkillPath = path.join(root, 'payload', 'skills', 'ui-feature', 'SKILL.md');
     const uiSkillText = fs.readFileSync(uiSkillPath, 'utf8');
     fs.writeFileSync(
       uiSkillPath,
-      uiSkillText.replace('name: kit-ui-feature\n', 'name: kit-ui-feature\nprovider: anthropic\n'),
+      uiSkillText.replace('name: ui-feature\n', 'name: ui-feature\nprovider: anthropic\n'),
     );
-    const cacheSkillPath = path.join(root, 'payload', 'skills', 'kit-cache-design', 'SKILL.md');
-    fs.appendFileSync(cacheSkillPath, '\nSee also `kit-missing-skill`.\n');
+    const cacheSkillPath = path.join(root, 'payload', 'skills', 'cache-design', 'SKILL.md');
+    fs.appendFileSync(cacheSkillPath, '\nLoad `missing-skill`.\n');
     resyncManifest(root);
     const result = runVerify(root);
     assert.notEqual(result.status, 0);
-    assert.match(result.output, /frontmatter name "kit-not-planner" does not match expected "kit-planner" in payload\/agents\/kit-planner\.md/);
-    assert.match(result.output, /non-portable frontmatter key "model" in payload\/agents\/kit-planner\.md/);
-    assert.match(result.output, /non-portable frontmatter key "provider" in payload\/skills\/kit-ui-feature\/SKILL\.md/);
-    assert.match(result.output, /unresolved kit-\* reference "kit-missing-skill" in payload\/skills\/kit-cache-design\/SKILL\.md:\d+/);
+    assert.match(result.output, /frontmatter name "not-planner" does not match expected "planner" in payload\/agents\/planner\.md/);
+    assert.match(result.output, /non-portable frontmatter key "model" in payload\/agents\/planner\.md/);
+    assert.match(result.output, /non-portable frontmatter key "provider" in payload\/skills\/ui-feature\/SKILL\.md/);
+    assert.match(result.output, /unresolved skill reference "missing-skill" in payload\/skills\/cache-design\/SKILL\.md:\d+/);
     assert.doesNotMatch(result.output, /hash mismatch/);
     assert.doesNotMatch(result.output, /size mismatch/);
   } finally {
@@ -197,8 +197,8 @@ test('verify-package catches bad frontmatter, model pinning, and unresolved kit 
 test('verify-package enforces read-only agent permission rules', () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'kit-verify-'));
   try {
-    const plannerRel = ['payload', 'agents', 'kit-planner.md'];
-    const reviewerRel = ['payload', 'agents', 'kit-reviewer.md'];
+    const plannerRel = ['payload', 'agents', 'planner.md'];
+    const reviewerRel = ['payload', 'agents', 'reviewer.md'];
     const cases = [
       {
         name: 'default-deny must be first',
@@ -222,11 +222,11 @@ test('verify-package enforces read-only agent permission rules', () => {
         name: 'broad external directory',
         file: plannerRel,
         mutate: (text) => text.replace(
-          'resource: "~/.config/opencode/skills/kit-*/*"',
+          'resource: "~/.config/opencode/skills/*/*"',
           'resource: "*"',
         ),
         expected: [
-          /external_directory must be narrowly limited to "~\/\.config\/opencode\/skills\/kit-\*\/\*"/,
+          /external_directory must be narrowly limited to "~\/\.config\/opencode\/skills\/\*\/\*"/,
           /missing narrow external_directory allow rule/,
         ],
       },
@@ -426,13 +426,13 @@ test('repository enforces LF line endings for payload files and manifest hashes'
     assert.match(result.output, /missing required file: \.gitattributes/);
 
     fs.writeFileSync(path.join(root, '.gitattributes'), gitattributesBytes);
-    const target = path.join(root, 'payload', 'agents', 'kit-worker.md');
+    const target = path.join(root, 'payload', 'agents', 'worker.md');
     const crlf = fs.readFileSync(target, 'utf8').replace(/\n/g, '\r\n');
     fs.writeFileSync(target, crlf);
     resyncManifest(root);
     result = runVerify(root);
     assert.notEqual(result.status, 0);
-    assert.match(result.output, /payload file must use LF line endings: payload\/agents\/kit-worker\.md/);
+    assert.match(result.output, /payload file must use LF line endings: payload\/agents\/worker\.md/);
     assert.doesNotMatch(result.output, /hash mismatch/);
     assert.doesNotMatch(result.output, /size mismatch/);
   } finally {
@@ -450,7 +450,7 @@ test('verify-package rejects malformed JSON/JSONC and missing required files', (
     fs.writeFileSync(path.join(root, 'package.json'), '{ "name": ');
     fs.writeFileSync(
       path.join(root, 'examples', 'agent-models.opencode.jsonc'),
-      '{\n  // broken example\n  "agents": { "kit-orchestrator": }\n}\n',
+      '{\n  // broken example\n  "agents": { "orchestrator": }\n}\n',
     );
     let result = runVerify(root);
     assert.notEqual(result.status, 0);

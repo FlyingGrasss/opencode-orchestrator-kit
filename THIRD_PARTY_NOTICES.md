@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-Original material in this repository is licensed under the MIT License (see [`LICENSE`](LICENSE)). That includes the installer, documentation, agent prompts, and the `kit-*` skills under `payload/skills/`, which are authored or derived by the repository owner from their own material.
+Original material in this repository is licensed under the MIT License (see [`LICENSE`](LICENSE)). That includes the installer, documentation, agent prompts, and the skills under `payload/skills/`, which are authored or derived by the repository owner from their own material.
 
 ## Bundled third-party material
 

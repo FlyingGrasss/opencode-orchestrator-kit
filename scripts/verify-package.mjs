@@ -12,41 +12,41 @@ const DEFAULT_ROOT = path.resolve(SCRIPT_DIR, '..');
 const KIT_NAME = 'opencode-orchestrator-kit';
 const MANIFEST_NAME = 'install-manifest.json';
 
-const READONLY_AGENTS = ['kit-planner', 'kit-reviewer'];
+const READONLY_AGENTS = ['planner', 'reviewer'];
 const ALLOWED_READONLY_ACTIONS = new Set(['read', 'external_directory', 'glob', 'grep', 'skill']);
-const KIT_SKILL_EXTERNAL_RESOURCE = '~/.config/opencode/skills/kit-*/*';
+const KIT_SKILL_EXTERNAL_RESOURCE = '~/.config/opencode/skills/*/*';
 
 const REQUIRED_AGENTS = [
-  'kit-orchestrator',
-  'kit-big-orchestrator',
-  'kit-planner',
-  'kit-reviewer',
-  'kit-worker',
+  'orchestrator',
+  'big-orchestrator',
+  'planner',
+  'reviewer',
+  'worker',
 ];
 
 const REQUIRED_SKILLS = [
-  'kit-acceptance-check',
-  'kit-analytics-design',
-  'kit-api-hardening',
-  'kit-cache-design',
-  'kit-content-editor',
-  'kit-delivery-planning',
-  'kit-delivery-report',
-  'kit-git-deployment',
-  'kit-harness-state',
-  'kit-nextjs-feature',
-  'kit-project-conventions',
-  'kit-reply-style',
-  'kit-testing-policy',
-  'kit-ui-feature',
+  'acceptance-check',
+  'analytics-design',
+  'api-hardening',
+  'cache-design',
+  'content-editor',
+  'delivery-planning',
+  'delivery-report',
+  'git-deployment',
+  'harness-state',
+  'nextjs-feature',
+  'project-conventions',
+  'reply-style',
+  'testing-policy',
+  'ui-feature',
 ];
 
 const ALLOWED_IDS = new Set([...REQUIRED_AGENTS, ...REQUIRED_SKILLS]);
 
 const SEGMENT_RE = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
 const RESERVED_RE = /^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\..*)?$/i;
-const AGENT_FILE_RE = /^kit-[a-z0-9]+(?:-[a-z0-9]+)*\.md$/;
-const SKILL_DIR_RE = /^kit-[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const AGENT_FILE_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*\.md$/;
+const SKILL_DIR_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const SHA256_RE = /^[a-f0-9]{64}$/;
 const REPLACEMENT_CHAR = String.fromCharCode(0xfffd);
 
@@ -145,7 +145,7 @@ Usage:
   node scripts/verify-package.mjs --help
 
 Checks the payload against install-manifest.json, agent/skill frontmatter and
-kit-* references, portable model settings, required package files, expected
+skill references, portable model settings, required package files, expected
 root entries, JSON/JSONC validity, and obvious credential or private-path
 leaks. The optional KIT_VERIFY_PRIVATE_TERMS environment variable accepts a
 comma, semicolon, or newline separated denylist of private identifiers to flag.
@@ -234,7 +234,7 @@ function classifyDestination(destination) {
         ok: false,
         kind: 'agent',
         id: null,
-        error: 'must be a single kit-*.md file directly under agents/',
+        error: 'must be a single kebab-case .md file directly under agents/',
       };
     }
     return { ok: true, kind: 'agent', id: segments[1].slice(0, -3), error: null };
@@ -245,7 +245,7 @@ function classifyDestination(destination) {
         ok: false,
         kind: 'skill',
         id: null,
-        error: 'must be below a kit-* skill directory such as skills/kit-name/SKILL.md',
+        error: 'must be below a kebab-case skill directory such as skills/name/SKILL.md',
       };
     }
     return { ok: true, kind: 'skill', id: segments[1], error: null };
@@ -974,23 +974,23 @@ function verifyPackage(root) {
     if (text !== null) validateFrontmatter(text, `payload/${destination}`, id, add);
   }
 
-  const referenceRe = /\bkit-[a-z0-9]+(?:-[a-z0-9]+)*\b/g;
+  const referenceRe = /\b[Ll]oad(?:ing)? (?:the )?`([a-z0-9]+(?:-[a-z0-9]+)*)`/g;
   for (const destination of payloadFiles.keys()) {
     const text = readPayloadText(destination);
     if (text === null) continue;
     referenceRe.lastIndex = 0;
     let match;
     while ((match = referenceRe.exec(text)) !== null) {
-      if (!ALLOWED_IDS.has(match[0])) {
-        add('references', `unresolved kit-* reference "${match[0]}" in payload/${destination}:${lineOf(text, match.index)}`);
+      if (!ALLOWED_IDS.has(match[1])) {
+        add('references', `unresolved skill reference "${match[1]}" in payload/${destination}:${lineOf(text, match.index)}`);
       }
     }
   }
   for (const [relPath, parsed] of parsedExamples) {
     if (!isPlainObject(parsed.agents)) continue;
     for (const key of Object.keys(parsed.agents)) {
-      if (key.startsWith('kit-') && !REQUIRED_AGENTS.includes(key)) {
-        add('references', `unresolved kit-* agent "${key}" in ${relPath}`);
+      if (!REQUIRED_AGENTS.includes(key)) {
+        add('references', `unresolved agent "${key}" in ${relPath}`);
       }
     }
   }

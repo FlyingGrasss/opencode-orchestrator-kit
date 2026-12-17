@@ -14,18 +14,20 @@ A dependency-free Node kit for **OpenCode V2** that adds a five-role agent team 
 - bounded worker roles for implementation;
 - 14 optional skills that agents load on demand for planning, delivery, testing, project conventions, and web engineering.
 
-The kit has no npm dependencies and no build step. Its installer copies only kit-managed `kit-*` agent and skill files into an OpenCode directory, records what it manages, previews changes with `--dry-run`, refuses to overwrite unmanaged files, and backs up kit-managed files before replacing them. The installer never touches provider settings, credentials, plugins, or the default model.
+The kit has no npm dependencies and no build step. Its installer copies only its own agent and skill files into an OpenCode directory, records what it manages, previews changes with `--dry-run`, refuses to overwrite unmanaged files, and backs up kit-managed files before replacing them. The installer never touches provider settings, credentials, plugins, or the default model.
 
 ## What's in the kit
 
 | Path | Contents |
 | --- | --- |
-| `payload/agents/kit-*.md` | Five agent profiles: `kit-orchestrator`, `kit-big-orchestrator`, `kit-planner`, `kit-reviewer`, `kit-worker` |
-| `payload/skills/kit-*/` | 14 optional skills (listed below) |
+| `payload/agents/*.md` | Five agent profiles: `orchestrator`, `big-orchestrator`, `planner`, `reviewer`, `worker` |
+| `payload/skills/*/` | 14 optional skills (listed below) |
 | `scripts/install.mjs` | Dependency-free installer |
 | `scripts/verify-package.mjs` | Package verification script |
 | `tests/` | Node test suite |
-| `examples/agent-models.opencode.jsonc` | Optional OpenCode V2 model-assignment example for the `kit-*` agents |
+| `examples/agent-models.opencode.jsonc` | Blank model-assignment template |
+| `examples/deepseek.opencode.jsonc` | The DeepSeek setup we used |
+| `examples/claude-codex.opencode.jsonc` | Claude + Codex setup |
 
 You can check the checkout directly with Node, without installing dependencies:
 
@@ -38,36 +40,36 @@ node --test tests/package.test.mjs tests/installer.test.mjs
 
 ## Roles
 
-Agent files are installed with the `kit-` prefix so they do not collide with built-in or custom agents.
+If you already have an agent or skill with the same name, the installer reports a conflict and writes nothing.
 
 | Agent ID | Role |
 | --- | --- |
-| `kit-orchestrator` | Primary coordinator for a request or feature. Plans proportionally, delegates independent units, integrates the results, and owns the final answer. |
-| `kit-big-orchestrator` | Primary coordinator for larger, multi-session work. Resumes from durable project state under `.harness/`, tracks decisions and progress, and coordinates work across sessions. |
-| `kit-planner` | Read-only architect subagent. Investigates the codebase and installed documentation, maps dependencies and risks, and returns an executable implementation plan. |
-| `kit-reviewer` | Read-only reviewer subagent. Checks changes for correctness, regressions, security issues, and missing verification, and diagnoses failing checks from their output. |
-| `kit-worker` | Bounded implementation subagent. Edits only its assigned files, follows the requested scope, runs targeted checks, and reports files changed plus real results. |
+| `orchestrator` | Primary coordinator for a request or feature. Plans proportionally, delegates independent units, integrates the results, and owns the final answer. |
+| `big-orchestrator` | Primary coordinator for larger, multi-session work. Resumes from durable project state under `.harness/`, tracks decisions and progress, and coordinates work across sessions. |
+| `planner` | Read-only architect subagent. Investigates the codebase and installed documentation, maps dependencies and risks, and returns an executable implementation plan. |
+| `reviewer` | Read-only reviewer subagent. Checks changes for correctness, regressions, security issues, and missing verification, and diagnoses failing checks from their output. |
+| `worker` | Bounded implementation subagent. Edits only its assigned files, follows the requested scope, runs targeted checks, and reports files changed plus real results. |
 
 ## Optional skills
 
-The kit bundles 14 optional skills under `payload/skills/kit-*`. Agents load a skill when its description matches the task, and you can also ask an agent to load a specific `kit-*` skill by ID. No model configuration or external service is required to use them.
+The kit bundles 14 optional skills under `payload/skills/`. Agents load a skill when its description matches the task, and you can also ask an agent to load a specific skill by ID. No model configuration or external service is required to use them.
 
 | Skill ID | Used for |
 | --- | --- |
-| `kit-acceptance-check` | Final checklist before calling work complete; reports failing and untested sections. |
-| `kit-delivery-planning` | Proportional planning for new features, unclear scope, schema or public-API changes, and risky work. |
-| `kit-delivery-report` | Screenshots and release or handover report rules for finished work. |
-| `kit-reply-style` | Brevity and structure rules for user-facing replies. |
-| `kit-testing-policy` | When and how to write regression tests, invariant tests, auth and idempotency checks, and reviews of AI-written tests. |
-| `kit-project-conventions` | Inspecting the installed stack and project rules before code changes, and routing to focused skills. |
-| `kit-harness-state` | Durable multi-session state under `.harness/`: features, progress, system knowledge, decisions, and learnings. |
-| `kit-git-deployment` | Inspecting changes, committing and pushing safely, and deployment workflow. |
-| `kit-analytics-design` | Privacy-aware analytics with typed events, consent, identity lifecycle, URL sanitation, and provider boundaries. |
-| `kit-api-hardening` | Validation, authorization, rate limiting, idempotency, safe errors, and abuse-aware logging for routes, mutations, actions, and webhooks. |
-| `kit-cache-design` | Caching, invalidation, persistence, and optimistic updates across framework, client, and Redis layers. |
-| `kit-content-editor` | Page builders and CMS editors: conflict-safe autosave, explicit publishing, revisions, undo, preview, and unsaved-navigation protection. |
-| `kit-nextjs-feature` | Next.js pages, layouts, route handlers, server actions, metadata, and data fetching using the installed version's documentation and conventions. |
-| `kit-ui-feature` | Accessible, minimalist React and Tailwind UI features: loading states, modals, in-place editing, toasts, and copy. |
+| `acceptance-check` | Final checklist before calling work complete; reports failing and untested sections. |
+| `delivery-planning` | Proportional planning for new features, unclear scope, schema or public-API changes, and risky work. |
+| `delivery-report` | Screenshots and release or handover report rules for finished work. |
+| `reply-style` | Brevity and structure rules for user-facing replies. |
+| `testing-policy` | When and how to write regression tests, invariant tests, auth and idempotency checks, and reviews of AI-written tests. |
+| `project-conventions` | Inspecting the installed stack and project rules before code changes, and routing to focused skills. |
+| `harness-state` | Durable multi-session state under `.harness/`: features, progress, system knowledge, decisions, and learnings. |
+| `git-deployment` | Inspecting changes, committing and pushing safely, and deployment workflow. |
+| `analytics-design` | Privacy-aware analytics with typed events, consent, identity lifecycle, URL sanitation, and provider boundaries. |
+| `api-hardening` | Validation, authorization, rate limiting, idempotency, safe errors, and abuse-aware logging for routes, mutations, actions, and webhooks. |
+| `cache-design` | Caching, invalidation, persistence, and optimistic updates across framework, client, and Redis layers. |
+| `content-editor` | Page builders and CMS editors: conflict-safe autosave, explicit publishing, revisions, undo, preview, and unsaved-navigation protection. |
+| `nextjs-feature` | Next.js pages, layouts, route handlers, server actions, metadata, and data fetching using the installed version's documentation and conventions. |
+| `ui-feature` | Accessible, minimalist React and Tailwind UI features: loading states, modals, in-place editing, toasts, and copy. |
 
 ## Prerequisites
 
@@ -102,7 +104,7 @@ For reproducible installs, check out a release tag or pinned commit before insta
 
 Installer behavior:
 
-- Installs only kit-managed `kit-*` agent and skill files under `<path>/.opencode`; exact destination paths appear in the `--dry-run` output.
+- Installs only the kit's agent and skill files under `<path>/.opencode`; exact destination paths appear in the `--dry-run` output.
 - Records managed files in an install receipt so later updates and uninstalls know which files the kit owns.
 - Refuses to overwrite an existing file at a destination unless it is recorded as kit-managed, and reports the conflict instead of clobbering it.
 - Backs up kit-managed files before replacing them during an update.
@@ -137,15 +139,15 @@ node scripts/install.mjs --global --uninstall --dry-run
 node scripts/install.mjs --global --uninstall
 ```
 
-Uninstall removes only files recorded as kit-managed. Files you created, other OpenCode configuration, provider settings, credentials, plugins, and your default model are not changed. If you manually added `kit-*` entries to your `opencode.jsonc`, remove those entries yourself after uninstalling.
+Uninstall removes only files recorded as kit-managed. Files you created, other OpenCode configuration, provider settings, credentials, plugins, and your default model are not changed. If you manually added model entries for these agents to your `opencode.jsonc`, remove those entries yourself after uninstalling.
 
 ## Optional model assignment
 
 No model assignment is required to install or use the kit. The agents are provider-agnostic, and the installer does not edit your model configuration.
 
-In OpenCode V2, a session stores its selected model separately from the agent. Selecting a primary agent (`kit-orchestrator` or `kit-big-orchestrator`) does not change the session's model; use `/models` to choose the model for the session. Agent-level `model` entries configure defaults for the agent: a subagent uses its configured model when one is set, and otherwise inherits the parent session's model.
+In OpenCode V2, a session stores its selected model separately from the agent. Selecting a primary agent (`orchestrator` or `big-orchestrator`) does not change the session's model; use `/models` to choose the model for the session. Agent-level `model` entries configure defaults for the agent: a subagent uses its configured model when one is set, and otherwise inherits the parent session's model.
 
-To configure agent-level model defaults for individual `kit-*` agents:
+To configure agent-level model defaults for individual agents:
 
 1. Inspect the model IDs available in your own environment:
 
@@ -155,7 +157,7 @@ To configure agent-level model defaults for individual `kit-*` agents:
 
    You can also use `/models` inside OpenCode. Available model IDs depend on the providers and credentials configured in your environment, so do not guess them.
 
-2. Open [`examples/agent-models.opencode.jsonc`](examples/agent-models.opencode.jsonc). It shows the OpenCode V2 `agents` map with only the five `kit-*` agent IDs and `<provider>/<model-id>` placeholders.
+2. Open [`examples/agent-models.opencode.jsonc`](examples/agent-models.opencode.jsonc). It shows the OpenCode V2 `agents` map with only the five agent IDs and `<provider>/<model-id>` placeholders.
 
 3. Replace each placeholder with an ID from your `opencode models` output. Model selectors use the form `provider/model`; append `#<variant>` only when the chosen model exposes that variant in your catalog.
 
@@ -164,6 +166,13 @@ To configure agent-level model defaults for individual `kit-*` agents:
 These entries are resolved as OpenCode agent defaults; they do not switch the active model of an existing session. Use `/models` to choose the session model.
 
 OpenCode watches configuration files and reloads them automatically; use `/reload` if you want to force a reload.
+
+### Ready-made examples
+
+- [`examples/deepseek.opencode.jsonc`](examples/deepseek.opencode.jsonc): what we used before we had Claude or Codex. Every role runs on DeepSeek V4.1 Flash through OpenCode Go.
+- [`examples/claude-codex.opencode.jsonc`](examples/claude-codex.opencode.jsonc): Claude Sonnet for the orchestrators and workers, Codex for planning and review. Needs a Claude plan (Claude Code installed and signed in) and a ChatGPT plan.
+
+Merge the `agents` entries into your own config the same way as above.
 
 ## Security note
 
@@ -190,7 +199,7 @@ Please install opencode-orchestrator-kit for my project at <project-path>, follo
 4. Show me the planned changes and any conflicts, then wait for my explicit approval before applying anything.
 5. Do not change my defaults (default agent and default model), provider settings, credentials, or plugins.
 6. After I approve, run the same command without --dry-run. If the installer refuses to overwrite an unmanaged file, stop and show me the conflict; do not force it or delete files.
-7. Verify that `kit-orchestrator` is selectable in OpenCode (for example, by opening the agent picker), then report what changed and any remaining manual step.
+7. Verify that `orchestrator` is selectable in OpenCode (for example, by opening the agent picker), then report what changed and any remaining manual step.
 ```
 
 ## License

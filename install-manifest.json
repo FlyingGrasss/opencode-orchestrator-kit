@@ -5,152 +5,152 @@
   "generatedBy": "scripts/install.mjs --write-manifest",
   "files": [
     {
-      "source": "payload/agents/kit-big-orchestrator.md",
-      "destination": "agents/kit-big-orchestrator.md",
-      "sha256": "5dc9618d84676faaa2f94b314410750da8b60fe4013d7c6c5227140d584958ef",
-      "bytes": 9962
+      "source": "payload/agents/big-orchestrator.md",
+      "destination": "agents/big-orchestrator.md",
+      "sha256": "0fd7ec7e9ca6eb3f9c8231a8b2b576b77664f26391a11f82dfbf7f2005a5ec0e",
+      "bytes": 9854
     },
     {
-      "source": "payload/agents/kit-orchestrator.md",
-      "destination": "agents/kit-orchestrator.md",
-      "sha256": "16447dc6c2d106689793b08c251ca4f81208f618e6f9c9833bc37c04bd584813",
-      "bytes": 6443
+      "source": "payload/agents/orchestrator.md",
+      "destination": "agents/orchestrator.md",
+      "sha256": "2ee597d221ded89c577b823e54acfc47cf98c39ab3b60bb9644d9564e5f304cf",
+      "bytes": 6339
     },
     {
-      "source": "payload/agents/kit-planner.md",
-      "destination": "agents/kit-planner.md",
-      "sha256": "9dfe1b4c39271edc3ed19e3b7e77a68349be9d755afa29d4012ad61be0808c78",
-      "bytes": 3543
+      "source": "payload/agents/planner.md",
+      "destination": "agents/planner.md",
+      "sha256": "aa96ad12d4e794c5898bbb54f24d8bedb03202b032f9356337b346d15a8357f0",
+      "bytes": 3495
     },
     {
-      "source": "payload/agents/kit-reviewer.md",
-      "destination": "agents/kit-reviewer.md",
-      "sha256": "cb11d5abb378b7b1ecaa574b64b790cb29f5cf9c9169991d4a2f552dd048fd26",
-      "bytes": 4263
+      "source": "payload/agents/reviewer.md",
+      "destination": "agents/reviewer.md",
+      "sha256": "091d79dea9f3f392af258a314ac7339a8e77d58e57e9d5ede9035c4c97e3898a",
+      "bytes": 4215
     },
     {
-      "source": "payload/agents/kit-worker.md",
-      "destination": "agents/kit-worker.md",
-      "sha256": "78879704bccc82545536cc298dbbba9026c9f0560791db135aeed4414a3f03a8",
-      "bytes": 2802
+      "source": "payload/agents/worker.md",
+      "destination": "agents/worker.md",
+      "sha256": "7afcedf593799a6a5f3375ff73a8e3f324dc17b5ad0284d59cf77fb77f88513c",
+      "bytes": 2766
     },
     {
-      "source": "payload/skills/kit-acceptance-check/SKILL.md",
-      "destination": "skills/kit-acceptance-check/SKILL.md",
-      "sha256": "a60d434aafc32a93dbad99952a7ac2bdbe90ecdda77377c6978afadd28339024",
-      "bytes": 1048
+      "source": "payload/skills/acceptance-check/SKILL.md",
+      "destination": "skills/acceptance-check/SKILL.md",
+      "sha256": "9e84f33d331ded5ac51946ea7ee74a1c10c90128f453d613472911d9b3043923",
+      "bytes": 1044
     },
     {
-      "source": "payload/skills/kit-analytics-design/SKILL.md",
-      "destination": "skills/kit-analytics-design/SKILL.md",
-      "sha256": "eedd8d2ca16ea7c73c392b31a08a154bee494bc7948322e97c1e541c593a9c5a",
-      "bytes": 2966
+      "source": "payload/skills/analytics-design/SKILL.md",
+      "destination": "skills/analytics-design/SKILL.md",
+      "sha256": "e66870b555187d018c8ccfe71d0938c06054f607aa6b42f9ef18d1cf79d28778",
+      "bytes": 2962
     },
     {
-      "source": "payload/skills/kit-analytics-design/references/telemetry.md",
-      "destination": "skills/kit-analytics-design/references/telemetry.md",
+      "source": "payload/skills/analytics-design/references/telemetry.md",
+      "destination": "skills/analytics-design/references/telemetry.md",
       "sha256": "113b80d93262d95347dae57c84deae9cfac1d9fd7789fc92280c835247f0c29c",
       "bytes": 1821
     },
     {
-      "source": "payload/skills/kit-api-hardening/SKILL.md",
-      "destination": "skills/kit-api-hardening/SKILL.md",
-      "sha256": "7488ea82deb076dba34b7de7443c4d987ed210bdc64983e140a789e06020b6e1",
-      "bytes": 7590
+      "source": "payload/skills/api-hardening/SKILL.md",
+      "destination": "skills/api-hardening/SKILL.md",
+      "sha256": "070f70ab14c9839122931abca6e62839a9a8ba272809b321af70ee094f6dda8a",
+      "bytes": 7586
     },
     {
-      "source": "payload/skills/kit-cache-design/SKILL.md",
-      "destination": "skills/kit-cache-design/SKILL.md",
-      "sha256": "f43d82e496d6c37d7cf1ef7df065357f83a26a5b20700d43f8bc24e99390ec0e",
-      "bytes": 6426
+      "source": "payload/skills/cache-design/SKILL.md",
+      "destination": "skills/cache-design/SKILL.md",
+      "sha256": "abcfcb4fdb3c43eef67b4ee4a7d186ded04bc2cd978990a17dbf8ab6586c666c",
+      "bytes": 6418
     },
     {
-      "source": "payload/skills/kit-cache-design/references/browser-persistence.md",
-      "destination": "skills/kit-cache-design/references/browser-persistence.md",
+      "source": "payload/skills/cache-design/references/browser-persistence.md",
+      "destination": "skills/cache-design/references/browser-persistence.md",
       "sha256": "e6a73a1c2c2c920e70182e0b90f604069775b9a84a73eef5a4372351f40397b6",
       "bytes": 3173
     },
     {
-      "source": "payload/skills/kit-content-editor/SKILL.md",
-      "destination": "skills/kit-content-editor/SKILL.md",
-      "sha256": "954cb89d600458403fab933e4c7f8448bd6c39a9642be7de28845ba3b5e72125",
-      "bytes": 5184
+      "source": "payload/skills/content-editor/SKILL.md",
+      "destination": "skills/content-editor/SKILL.md",
+      "sha256": "6e09d0ab0de46df81523613ecf85887a6198a95413160fee3a63f6b22d46acc1",
+      "bytes": 5180
     },
     {
-      "source": "payload/skills/kit-delivery-planning/SKILL.md",
-      "destination": "skills/kit-delivery-planning/SKILL.md",
-      "sha256": "6e91ae236b192ed76ee9be01ac6c1c3d564289cd388689baf875ee2a8807ae16",
-      "bytes": 3127
+      "source": "payload/skills/delivery-planning/SKILL.md",
+      "destination": "skills/delivery-planning/SKILL.md",
+      "sha256": "81ebe8e852cba62e4ea66a2f3e82f6481cc452f0ae86c3d3db789d3a09c5f70d",
+      "bytes": 3087
     },
     {
-      "source": "payload/skills/kit-delivery-report/SKILL.md",
-      "destination": "skills/kit-delivery-report/SKILL.md",
-      "sha256": "c0df2891b18da885b3aa2b8b0bd41419461974a268f3ddbd456cc1fb73ff81f8",
-      "bytes": 1530
+      "source": "payload/skills/delivery-report/SKILL.md",
+      "destination": "skills/delivery-report/SKILL.md",
+      "sha256": "88b74b37ec55d4706ba5117a4f3b764471bd8446be6c7d05472714c7c7e01bcf",
+      "bytes": 1526
     },
     {
-      "source": "payload/skills/kit-git-deployment/SKILL.md",
-      "destination": "skills/kit-git-deployment/SKILL.md",
-      "sha256": "8de7e0b6d29df0ebcec18add1a4655a604af483e2cfc5321277da345c806ad63",
-      "bytes": 3591
+      "source": "payload/skills/git-deployment/SKILL.md",
+      "destination": "skills/git-deployment/SKILL.md",
+      "sha256": "39a80874caf70be358a0bcf0694f1a69cd0ed65edb2a6c1ab94a9021b06ac827",
+      "bytes": 3579
     },
     {
-      "source": "payload/skills/kit-harness-state/SKILL.md",
-      "destination": "skills/kit-harness-state/SKILL.md",
-      "sha256": "f3a18df09b632af51079872507e6650abd60125de3bafad418a7c7c39abddbfb",
-      "bytes": 4958
+      "source": "payload/skills/harness-state/SKILL.md",
+      "destination": "skills/harness-state/SKILL.md",
+      "sha256": "28ce84a61adaa0603d36b5e39583dd1dc28c18b33e0ebb0e9947f571da3a6818",
+      "bytes": 4954
     },
     {
-      "source": "payload/skills/kit-harness-state/references/state-templates.md",
-      "destination": "skills/kit-harness-state/references/state-templates.md",
+      "source": "payload/skills/harness-state/references/state-templates.md",
+      "destination": "skills/harness-state/references/state-templates.md",
       "sha256": "455e4b7a975de98cb8a177c9bcdbe5268a1b88602d95035424451e0f343fbd5e",
       "bytes": 5637
     },
     {
-      "source": "payload/skills/kit-nextjs-feature/SKILL.md",
-      "destination": "skills/kit-nextjs-feature/SKILL.md",
-      "sha256": "7da208ab756de2c4f2741cdb062d9fe73a6d3b8d2c4f6bfb26b14c585311975e",
-      "bytes": 8802
+      "source": "payload/skills/nextjs-feature/SKILL.md",
+      "destination": "skills/nextjs-feature/SKILL.md",
+      "sha256": "3c2dfd70eccdba69ec5f6ee816973b42c3ab1e8162bc521bab9a153235ae9cd6",
+      "bytes": 8798
     },
     {
-      "source": "payload/skills/kit-nextjs-feature/references/metadata-seo.md",
-      "destination": "skills/kit-nextjs-feature/references/metadata-seo.md",
+      "source": "payload/skills/nextjs-feature/references/metadata-seo.md",
+      "destination": "skills/nextjs-feature/references/metadata-seo.md",
       "sha256": "816a885ce11775215aff82c3fc64f07f83fe409de268ef15332cc29dbdb7ad55",
       "bytes": 3796
     },
     {
-      "source": "payload/skills/kit-project-conventions/SKILL.md",
-      "destination": "skills/kit-project-conventions/SKILL.md",
-      "sha256": "b3df22ee62d46548be97a1f2949aa24dfb082c8a99011815a02281c508c38617",
-      "bytes": 5431
+      "source": "payload/skills/project-conventions/SKILL.md",
+      "destination": "skills/project-conventions/SKILL.md",
+      "sha256": "80aaf3a96f20707733c3a53ccb415be35ad055fd84111155c5513a965806a20b",
+      "bytes": 5359
     },
     {
-      "source": "payload/skills/kit-reply-style/SKILL.md",
-      "destination": "skills/kit-reply-style/SKILL.md",
-      "sha256": "93099312bbfe36cb977953493e7e85fbbe8395f9ce90764d990cbde30645c359",
-      "bytes": 2615
+      "source": "payload/skills/reply-style/SKILL.md",
+      "destination": "skills/reply-style/SKILL.md",
+      "sha256": "e6f08b7023bd97ac28212a87eee2299904c97719501bc99d325a30880ccff269",
+      "bytes": 2611
     },
     {
-      "source": "payload/skills/kit-testing-policy/SKILL.md",
-      "destination": "skills/kit-testing-policy/SKILL.md",
-      "sha256": "ed5ea84284b254f0e5a3f31a4d60956c1cb1eb37c72bc19c6c4e3e94bd03a6d9",
-      "bytes": 4914
+      "source": "payload/skills/testing-policy/SKILL.md",
+      "destination": "skills/testing-policy/SKILL.md",
+      "sha256": "35b2c3cb209c2444b57f7a9d0b955ab5739ceb2ac63cf8bcdc219648a02b665a",
+      "bytes": 4906
     },
     {
-      "source": "payload/skills/kit-ui-feature/SKILL.md",
-      "destination": "skills/kit-ui-feature/SKILL.md",
-      "sha256": "b44f91edf7735418882ff2dfafe67c75a9c23646d125a39665933d282d0054c6",
-      "bytes": 7813
+      "source": "payload/skills/ui-feature/SKILL.md",
+      "destination": "skills/ui-feature/SKILL.md",
+      "sha256": "bc10a5b31cbfec35f83fe70a606ddaf159ac0d3877ea886e651de06055ac2e0c",
+      "bytes": 7809
     },
     {
-      "source": "payload/skills/kit-ui-feature/references/design-system.md",
-      "destination": "skills/kit-ui-feature/references/design-system.md",
+      "source": "payload/skills/ui-feature/references/design-system.md",
+      "destination": "skills/ui-feature/references/design-system.md",
       "sha256": "73347687ad7174e8e81454586478ba68e51906e9abf735c397f8b47385d816af",
       "bytes": 4687
     },
     {
-      "source": "payload/skills/kit-ui-feature/references/ui-patterns.md",
-      "destination": "skills/kit-ui-feature/references/ui-patterns.md",
+      "source": "payload/skills/ui-feature/references/ui-patterns.md",
+      "destination": "skills/ui-feature/references/ui-patterns.md",
       "sha256": "b2233db06ce281a30061be97c8480cfb74fb04c416e487ba14e381eb68ee0912",
       "bytes": 4209
     }

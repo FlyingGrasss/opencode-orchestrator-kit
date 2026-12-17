@@ -1,5 +1,5 @@
 {
-  // Optional OpenCode V2 agent-default model example for the kit-* agents.
+  // Optional OpenCode V2 agent-default model example for the kit's agents.
   // 1. Run `opencode models` and pick model IDs that are available in your environment.
   // 2. Replace each "<provider>/<model-id>" placeholder with one of those IDs.
   //    Append "#<variant>" only if the chosen model exposes that variant.
@@ -9,25 +9,25 @@
   //
   // These entries configure agent-level model defaults. In OpenCode V2 a session
   // stores its selected model separately, and selecting a primary agent
-  // (kit-orchestrator or kit-big-orchestrator) does not change that model; use
+  // (orchestrator or big-orchestrator) does not change that model; use
   // /models to choose the session model. A subagent uses its configured model
   // when one is set, and otherwise inherits the parent session's model. These
   // entries do not switch the active model of an existing session.
   "$schema": "https://opencode.ai/config.json",
   "agents": {
-    "kit-orchestrator": {
+    "orchestrator": {
       "model": "<provider>/<model-id>"
     },
-    "kit-big-orchestrator": {
+    "big-orchestrator": {
       "model": "<provider>/<model-id>"
     },
-    "kit-planner": {
+    "planner": {
       "model": "<provider>/<model-id>"
     },
-    "kit-reviewer": {
+    "reviewer": {
       "model": "<provider>/<model-id>"
     },
-    "kit-worker": {
+    "worker": {
       "model": "<provider>/<model-id>"
     }
   }

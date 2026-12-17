@@ -1,0 +1,23 @@
+// Claude for building, Codex for planning and review.
+// Needs the Claude Agent provider (Claude Code signed in) and a ChatGPT plan.
+// Run `opencode models` to confirm the IDs, then merge "agents" into your config.
+{
+  "$schema": "https://opencode.ai/config.json",
+  "agents": {
+    "orchestrator": {
+      "model": "claude-agent/sonnet#medium"
+    },
+    "big-orchestrator": {
+      "model": "claude-agent/sonnet#medium"
+    },
+    "planner": {
+      "model": "openai/gpt-6.2-sol#medium"
+    },
+    "reviewer": {
+      "model": "openai/gpt-6.2-sol#medium"
+    },
+    "worker": {
+      "model": "claude-agent/sonnet#medium"
+    }
+  }
+}
