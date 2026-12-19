@@ -37,7 +37,8 @@ function copyKit(tmp, name = 'kit') {
   fs.cpSync(KIT_ROOT, dest, {
     recursive: true,
     filter: (source) => {
-      const rel = path.relative(KIT_ROOT, source);
+      // Node 20 on Windows passes \\?\-prefixed paths to cpSync filters.
+      const rel = path.relative(path.toNamespacedPath(KIT_ROOT), path.toNamespacedPath(source));
       if (!rel) return true;
       const first = rel.split(path.sep)[0];
       return !skip.has(first);
@@ -310,6 +311,7 @@ test('verify-package flags BOM, replacement characters, private paths, emails, a
     fs.writeFileSync(readmePath, content);
 
     fs.writeFileSync(path.join(root, 'tests', 'leak-fixture.txt'), `Owner: ${privateFixture}\n`);
+    fs.mkdirSync(path.join(root, '.github', 'workflows'), { recursive: true });
     fs.writeFileSync(
       path.join(root, '.github', 'workflows', 'leak-fixture.yml'),
       `name: leak\nvalue: ${fakeApiKey}\n`,
